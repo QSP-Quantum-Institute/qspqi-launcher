@@ -30,4 +30,4 @@ Monorepo del QSP Quantum Institute. Dos Vite apps, sin paquetes compartidos, sin
 - Specs de negocio en el submodule dueño.
 - Paleta QSP duplicada a propósito.
 - `docker-compose up` desde la raíz.
-- HIOXX solo en el iframe del portal (JWT). Despliegue: merge a `dev` → GitHub Pages.
+- HIOXX solo en el iframe del portal (JWT). Despliegue: merge a `main` → GitHub Pages.
