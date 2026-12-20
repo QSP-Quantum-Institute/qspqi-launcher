@@ -1,43 +1,32 @@
-# QSPQI Launcher — Guía para Agentes
+# QSPQI Launcher — agentes
 
-Monorepo launcher del QSP Quantum Institute. Orquesta submodules independientes via git submodules y docker-compose.
+Monorepo del QSP Quantum Institute. Dos Vite apps, sin paquetes compartidos, sin cross-imports.
 
-## Submodules
+| Path | Repo | Rol |
+|------|------|-----|
+| `qspqi-web-main/` | portal | Landing + iframe `/hioxx` |
+| `qspqi-web-hioxx/` | calculadora | Captura + módulos de cálculo |
 
-| Submodule | Repo | Descripción |
-|-----------|------|-------------|
-| `qspqi-web-main` | Portal principal | Landing, secciones, embed de HIOXX via iframe |
-| `qspqi-web-hioxx` | Calculadora HIOXX | Captura de datos + cálculos modulares |
+## Olas
 
-## Relación entre submodules
+0. Este launcher (AGENTS, env, compose).
+1. PRODUCT + DESIGN en cada submodule.
+2. HIOXX S1–S2 (pitagórico). Otros tipos = Próximamente.
+3. Landing (ver `docs/superpowers/plans/2026-12-20-qspqi-wave3-landing.md`).
 
-- **No hay paquetes compartidos** — cada submodule es un proyecto Vite independiente
-- **No hay cross-imports** entre submodules
-- **Convenciones compartidas:** paleta de colores QSP, estructura de carpetas similar, stack tecnológico
-- **Integración:** main embeds hioxx en `/hioxx` via iframe (`VITE_HIOXX_URL`)
+## Dónde leer
 
-## Dónde buscar contexto
-
-| Necesidad | Ubicación |
-|-----------|-----------|
-| Lógica de negocio HIOXX | `qspqi-web-hioxx/docs/specs/` |
-| Arquitectura HIOXX | `qspqi-web-hioxx/docs/specs/TECHNICAL-ARCHITECTURE.md` |
-| Guía agente HIOXX | `qspqi-web-hioxx/AGENTS.md` |
-| Layout/branding main | `qspqi-web-main/src/components/layout/` |
-| Docker dev | `docker-compose.yml` + `.env.template` |
-
-## Desarrollo local
-
-```bash
-# Desde la raíz del monorepo
-docker-compose up
-```
+| Qué | Dónde |
+|-----|--------|
+| Diseño aprobado | `docs/superpowers/specs/2026-12-20-qspqi-waves-design.md` |
+| Plan olas 0–2 | `docs/superpowers/plans/2026-12-20-qspqi-wave0-2.md` |
+| Producto HIOXX | `qspqi-web-hioxx/docs/PRODUCT.md` |
+| Producto landing | `qspqi-web-main/docs/PRODUCT.md` |
+| Docker | `docs/MONOREPO.md` |
 
 ## Reglas
 
-- No crear imports cruzados entre submodules
-- Mantener paleta de colores sincronizada manualmente
-- Specs de negocio viven en el submodule correspondiente
-- Contexto general del monorepo vive aquí
-
-Ver también: [`docs/MONOREPO.md`](docs/MONOREPO.md)
+- No imports entre submodules.
+- Specs de negocio en el submodule dueño.
+- Paleta QSP duplicada a propósito.
+- `docker-compose up` desde la raíz.
