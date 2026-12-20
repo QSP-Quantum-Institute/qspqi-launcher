@@ -42,6 +42,8 @@ Variables en `.env.template` (copiar a `.env` y ajustar si hace falta):
 | `QSPQI_WEB_MAIN_PORT` | `5173` |
 | `QSPQI_WEB_HIOXX_PORT` | `5174` |
 | `QSPQI_WEB_MAIN_VITE_HIOXX_URL` | `http://localhost:5174` |
+| `QSPQI_HIOXX_JWT_SECRET` | `dev-only-not-for-production` |
+| `QSPQI_ALLOWED_PARENT_ORIGIN` | `http://localhost:5173` |
 
 ## Integración main ↔ hioxx
 
@@ -51,3 +53,14 @@ qspqi-web-main (/hioxx route)
 ```
 
 HIOXX corre como SPA independiente. Las rutas internas de hioxx (`/`, `/resumen`, `/calculo`, `/calculo/:type`) funcionan dentro del iframe.
+
+El portal firma un JWT HS256 (5 min) y lo envía por `postMessage`. HIOXX verifica iss/aud/exp/origen del padre y `window.parent !== window`. Visita directa a HIOXX: pantalla en blanco.
+
+## Producción (GitHub Pages)
+
+Cada app despliega sola al hacer merge a `dev`:
+
+- Portal: https://qsp-quantum-institute.github.io/qspqi-web-main/
+- HIOXX: https://qsp-quantum-institute.github.io/qspqi-web-hioxx/
+
+Secretos/variables (Actions, nunca en git): `HIOXX_JWT_SECRET` (el mismo en ambos repos), `VITE_HIOXX_URL` (portal), `VITE_ALLOWED_PARENT_ORIGIN` (HIOXX). Detalle en el README de cada app. Pages → Source = GitHub Actions.

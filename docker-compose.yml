@@ -16,6 +16,7 @@ services:
     environment:
       - PORT=${QSPQI_WEB_MAIN_PORT}
       - VITE_HIOXX_URL=${QSPQI_WEB_MAIN_VITE_HIOXX_URL}
+      - VITE_HIOXX_JWT_SECRET=${QSPQI_HIOXX_JWT_SECRET}
   
   # =============================
   # QSPQI WEB HIOXX
@@ -33,3 +34,5 @@ services:
     command: npm run dev -- --host 0.0.0.0 --port ${QSPQI_WEB_HIOXX_PORT}
     environment:
       - PORT=${QSPQI_WEB_HIOXX_PORT}
+      - VITE_HIOXX_JWT_SECRET=${QSPQI_HIOXX_JWT_SECRET}
+      - VITE_ALLOWED_PARENT_ORIGIN=${QSPQI_ALLOWED_PARENT_ORIGIN}
