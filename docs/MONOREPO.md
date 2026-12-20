@@ -58,7 +58,7 @@ El portal firma un JWT HS256 (5 min) y lo envía por `postMessage`. HIOXX verifi
 
 ## Producción (GitHub Pages)
 
-Cada app despliega sola al hacer merge a `dev`:
+Cada app despliega sola al hacer merge a `main`:
 
 - Portal: https://qsp-quantum-institute.github.io/qspqi-web-main/
 - HIOXX: https://qsp-quantum-institute.github.io/qspqi-web-hioxx/
