@@ -35,16 +35,13 @@ Servicios de desarrollo:
 | qspqi-web-main | 5173 | Portal principal |
 | qspqi-web-hioxx | 5174 | Calculadora HIOXX |
 
-Variables en `.env.template`:
-- `QSPQI_WEB_MAIN_VITE_HIOXX_URL` — URL del iframe HIOXX en main
+Variables en `.env.template` (copiar a `.env` y ajustar si hace falta):
 
-## Convenciones
-
-1. **Independencia:** Cada submodule tiene su propio `package.json`, `node_modules`, configs
-2. **Sin shared packages:** Duplicación intencional de utilidades comunes (`cn`, colors)
-3. **Branding compartido:** Paleta QSP (gold, lightBlue, green, red, dark) en ambos
-4. **Specs por submodule:** Documentación de negocio vive en el submodule correspondiente
-5. **Agent context dual:** AGENTS.md en root (general) + AGENTS.md en cada submodule (específico)
+| Variable | Default |
+|----------|---------|
+| `QSPQI_WEB_MAIN_PORT` | `5173` |
+| `QSPQI_WEB_HIOXX_PORT` | `5174` |
+| `QSPQI_WEB_MAIN_VITE_HIOXX_URL` | `http://localhost:5174` |
 
 ## Integración main ↔ hioxx
 
